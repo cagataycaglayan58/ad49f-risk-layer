@@ -1,0 +1,12 @@
+,2008 crisis (Oct 07 - Mar 09),Euro crisis (Apr 11 - Oct 11),COVID crash (Feb 20 - Mar 20),2022 stocks+bonds (Jan - Oct 22)
+Benchmark: SPY buy-and-hold,-0.5477,-0.1841,-0.3340,-0.2406
+Benchmark: Equal-weight 3 ETF,-0.0682,0.0688,-0.0850,-0.2123
+"1. Trend, no risk control",0.0324,0.0936,-0.0365,-0.0716
+2. Trend + volatility targeting,0.0302,0.0866,-0.0428,-0.0716
+3. Trend + half-Kelly sizing,0.0115,0.0936,-0.0365,-0.0210
+4. Trend + drawdown de-risking,0.0279,0.0936,-0.0365,-0.0716
+5. Trend + per-asset vol targeting,0.0535,0.0576,-0.0266,-0.0371
+"A. SPY, no risk control",-0.5477,-0.1841,-0.3340,-0.2406
+B. SPY + volatility targeting,-0.2184,-0.1102,-0.1639,-0.1262
+C. SPY + half-Kelly sizing,-0.1006,-0.1956,-0.2081,-0.1678
+D. SPY + drawdown de-risking,-0.2928,-0.1425,-0.2342,-0.2157

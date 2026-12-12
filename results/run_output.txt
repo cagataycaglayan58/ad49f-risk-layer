@@ -1,0 +1,66 @@
+
+IN-SAMPLE  2006-10-19 -> 2016-12-31
+                                     CAGR  Volatility  Sharpe  Sortino  Max Drawdown  Calmar  CVaR 95% (1d)  Avg Exposure  Annual Turnover  Annual Cost Drag
+Benchmark: SPY buy-and-hold         0.072       0.207   0.403    0.569        -0.552   0.130          0.032         1.000            0.000             0.000
+Benchmark: Equal-weight 3 ETF       0.080       0.097   0.762    1.100        -0.192   0.415          0.014         1.000            1.743             0.001
+1. Trend, no risk control           0.054       0.076   0.626    0.875        -0.126   0.424          0.012         0.681            8.630             0.004
+2. Trend + volatility targeting     0.053       0.074   0.644    0.899        -0.126   0.422          0.011         0.669            8.611             0.004
+3. Trend + half-Kelly sizing        0.039       0.067   0.493    0.679        -0.115   0.341          0.011         0.584            9.257             0.005
+4. Trend + drawdown de-risking      0.053       0.076   0.620    0.867        -0.117   0.453          0.012         0.677            8.560             0.004
+5. Trend + per-asset vol targeting  0.044       0.047   0.772    1.083        -0.089   0.492          0.007         0.484            6.595             0.003
+A. SPY, no risk control             0.072       0.207   0.403    0.569        -0.552   0.130          0.032         1.000            0.000             0.000
+B. SPY + volatility targeting       0.056       0.105   0.505    0.692        -0.228   0.247          0.016         0.688            1.963             0.001
+C. SPY + half-Kelly sizing          0.050       0.123   0.402    0.543        -0.219   0.230          0.020         0.740            5.922             0.003
+D. SPY + drawdown de-risking        0.054       0.120   0.435    0.598        -0.299   0.180          0.019         0.772            2.598             0.001
+
+OUT-OF-SAMPLE  2017-01-01 -> 2026-12-11
+                                     CAGR  Volatility  Sharpe  Sortino  Max Drawdown  Calmar  CVaR 95% (1d)  Avg Exposure  Annual Turnover  Annual Cost Drag
+Benchmark: SPY buy-and-hold         0.140       0.182   0.674    0.944        -0.337   0.416          0.028         1.000            0.000             0.000
+Benchmark: Equal-weight 3 ETF       0.091       0.103   0.653    0.925        -0.228   0.398          0.015         1.000            1.438             0.001
+1. Trend, no risk control           0.065       0.073   0.564    0.769        -0.124   0.527          0.011         0.669            9.365             0.005
+2. Trend + volatility targeting     0.065       0.070   0.576    0.786        -0.124   0.520          0.011         0.654            9.244             0.005
+3. Trend + half-Kelly sizing        0.068       0.067   0.652    0.891        -0.099   0.689          0.011         0.519            8.189             0.004
+4. Trend + drawdown de-risking      0.065       0.073   0.558    0.761        -0.122   0.533          0.011         0.667            9.461             0.005
+5. Trend + per-asset vol targeting  0.055       0.050   0.606    0.835        -0.062   0.895          0.008         0.513            7.548             0.004
+A. SPY, no risk control             0.140       0.182   0.674    0.944        -0.337   0.416          0.028         1.000            0.000             0.000
+B. SPY + volatility targeting       0.093       0.106   0.652    0.884        -0.168   0.551          0.017         0.727            1.949             0.001
+C. SPY + half-Kelly sizing          0.082       0.130   0.481    0.634        -0.227   0.361          0.022         0.826            4.992             0.002
+D. SPY + drawdown de-risking        0.116       0.139   0.680    0.916        -0.238   0.487          0.023         0.916            2.211             0.001
+
+CRISIS RETURNS
+                                    2008 crisis (Oct 07 - Mar 09)  Euro crisis (Apr 11 - Oct 11)  COVID crash (Feb 20 - Mar 20)  2022 stocks+bonds (Jan - Oct 22)
+Benchmark: SPY buy-and-hold                                -0.548                         -0.184                         -0.334                            -0.241
+Benchmark: Equal-weight 3 ETF                              -0.068                          0.069                         -0.085                            -0.212
+1. Trend, no risk control                                   0.032                          0.094                         -0.036                            -0.072
+2. Trend + volatility targeting                             0.030                          0.087                         -0.043                            -0.072
+3. Trend + half-Kelly sizing                                0.012                          0.094                         -0.036                            -0.021
+4. Trend + drawdown de-risking                              0.028                          0.094                         -0.036                            -0.072
+5. Trend + per-asset vol targeting                          0.054                          0.058                         -0.027                            -0.037
+A. SPY, no risk control                                    -0.548                         -0.184                         -0.334                            -0.241
+B. SPY + volatility targeting                              -0.218                         -0.110                         -0.164                            -0.126
+C. SPY + half-Kelly sizing                                 -0.101                         -0.196                         -0.208                            -0.168
+D. SPY + drawdown de-risking                               -0.293                         -0.142                         -0.234                            -0.216
+
+SENSITIVITY (Sharpe, full period)
+Strategy                1. Trend, no risk control  2. Trend + volatility targeting  3. Trend + half-Kelly sizing  4. Trend + drawdown de-risking  5. Trend + per-asset vol targeting  A. SPY, no risk control  B. SPY + volatility targeting  C. SPY + half-Kelly sizing  D. SPY + drawdown de-risking
+Parameter      Value                                                                                                                                                                                                                                                                                  
+Cost (bps)      0.00                         0.66                             0.67                          0.64                            0.65                                0.76                     0.53                           0.59                        0.46                          0.57
+                5.00                         0.60                             0.61                          0.57                            0.59                                0.69                     0.53                           0.58                        0.44                          0.56
+                10.00                        0.54                             0.55                          0.51                            0.53                                0.61                     0.53                           0.57                        0.42                          0.55
+                20.00                        0.41                             0.42                          0.37                            0.41                                0.47                     0.53                           0.55                        0.38                          0.54
+DD first cut   -0.15                         0.60                             0.61                          0.57                            0.60                                0.69                     0.53                           0.58                        0.44                          0.51
+               -0.10                         0.60                             0.61                          0.57                            0.59                                0.69                     0.53                           0.58                        0.44                          0.56
+               -0.05                         0.60                             0.61                          0.57                            0.60                                0.69                     0.53                           0.58                        0.44                          0.59
+Kelly fraction  0.25                         0.60                             0.61                          0.55                            0.59                                0.69                     0.53                           0.58                        0.40                          0.56
+                0.50                         0.60                             0.61                          0.57                            0.59                                0.69                     0.53                           0.58                        0.44                          0.56
+                1.00                         0.60                             0.61                          0.56                            0.59                                0.69                     0.53                           0.58                        0.51                          0.56
+SMA window      100.00                       0.56                             0.58                          0.52                            0.55                                0.67                     0.53                           0.58                        0.44                          0.56
+                150.00                       0.64                             0.64                          0.61                            0.63                                0.75                     0.53                           0.58                        0.44                          0.56
+                200.00                       0.60                             0.61                          0.57                            0.59                                0.69                     0.53                           0.58                        0.44                          0.56
+                250.00                       0.60                             0.62                          0.58                            0.60                                0.70                     0.53                           0.58                        0.44                          0.56
+Vol target      0.06                         0.60                             0.62                          0.57                            0.59                                0.69                     0.53                           0.58                        0.44                          0.56
+                0.08                         0.60                             0.61                          0.57                            0.59                                0.69                     0.53                           0.58                        0.44                          0.56
+                0.10                         0.60                             0.61                          0.57                            0.59                                0.69                     0.53                           0.58                        0.44                          0.56
+                0.12                         0.60                             0.60                          0.57                            0.59                                0.69                     0.53                           0.60                        0.44                          0.56
+
+Saved tables and charts to /home/claude/risk-layer-project/results/

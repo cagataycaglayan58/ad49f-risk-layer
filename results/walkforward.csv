@@ -1,0 +1,5 @@
+,CAGR,Volatility,Sharpe,Sortino,Max Drawdown,Calmar,VaR 95% (1d),CVaR 95% (1d),Avg Exposure,Annual Turnover,Annual Cost Drag
+"1. Trend, no risk control (walk-forward)",0.0526,0.0651,0.5608,0.7723,-0.1052,0.5003,0.0064,0.0101,0.6449,10.0377,0.0050
+5. Trend + per-asset vol targeting (walk-forward),0.0446,0.0458,0.6080,0.8415,-0.0802,0.5568,0.0046,0.0069,0.4993,8.0440,0.0040
+"1. Trend, no risk control (fixed 200 days)",0.0532,0.0672,0.5534,0.7594,-0.1265,0.4207,0.0066,0.0105,0.6582,9.1835,0.0046
+5. Trend + per-asset vol targeting (fixed 200 days),0.0438,0.0469,0.5774,0.7966,-0.0888,0.4932,0.0048,0.0071,0.5081,7.4999,0.0037

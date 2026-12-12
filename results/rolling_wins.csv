@@ -1,0 +1,8 @@
+Layer,Base,Windows,Higher Sharpe,Smaller max drawdown
+2. Trend + volatility targeting,"1. Trend, no risk control",18,5,6
+3. Trend + half-Kelly sizing,"1. Trend, no risk control",18,6,10
+4. Trend + drawdown de-risking,"1. Trend, no risk control",18,1,8
+5. Trend + per-asset vol targeting,"1. Trend, no risk control",18,12,18
+B. SPY + volatility targeting,"A. SPY, no risk control",18,5,18
+C. SPY + half-Kelly sizing,"A. SPY, no risk control",18,2,13
+D. SPY + drawdown de-risking,"A. SPY, no risk control",18,4,14

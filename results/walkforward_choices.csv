@@ -1,0 +1,31 @@
+Year,Strategy,Chosen SMA
+2012,"1. Trend, no risk control",250
+2012,5. Trend + per-asset vol targeting,250
+2013,"1. Trend, no risk control",250
+2013,5. Trend + per-asset vol targeting,250
+2014,"1. Trend, no risk control",150
+2014,5. Trend + per-asset vol targeting,150
+2015,"1. Trend, no risk control",150
+2015,5. Trend + per-asset vol targeting,150
+2016,"1. Trend, no risk control",150
+2016,5. Trend + per-asset vol targeting,150
+2017,"1. Trend, no risk control",150
+2017,5. Trend + per-asset vol targeting,150
+2018,"1. Trend, no risk control",150
+2018,5. Trend + per-asset vol targeting,150
+2019,"1. Trend, no risk control",100
+2019,5. Trend + per-asset vol targeting,100
+2020,"1. Trend, no risk control",150
+2020,5. Trend + per-asset vol targeting,150
+2021,"1. Trend, no risk control",200
+2021,5. Trend + per-asset vol targeting,200
+2022,"1. Trend, no risk control",250
+2022,5. Trend + per-asset vol targeting,250
+2023,"1. Trend, no risk control",250
+2023,5. Trend + per-asset vol targeting,250
+2024,"1. Trend, no risk control",250
+2024,5. Trend + per-asset vol targeting,250
+2025,"1. Trend, no risk control",100
+2025,5. Trend + per-asset vol targeting,100
+2026,"1. Trend, no risk control",100
+2026,5. Trend + per-asset vol targeting,100

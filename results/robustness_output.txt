@@ -1,0 +1,54 @@
+BOOTSTRAP (A minus B; 2,000 resamples, 63-day blocks)
+       Period                                  A                           B  dSharpe  dSharpe 2.5%  dSharpe 97.5%  P(A Sharpe higher)  dMaxDD  dMaxDD 2.5%  dMaxDD 97.5%  P(A drawdown smaller)
+Out-of-sample    2. Trend + volatility targeting   1. Trend, no risk control    0.013        -0.050          0.083               0.586  -0.000       -0.005         0.032                  0.848
+Out-of-sample       3. Trend + half-Kelly sizing   1. Trend, no risk control    0.088        -0.165          0.347               0.766   0.025       -0.007         0.061                  0.739
+Out-of-sample     4. Trend + drawdown de-risking   1. Trend, no risk control   -0.005        -0.022          0.005               0.098   0.002       -0.004         0.003                  0.242
+Out-of-sample 5. Trend + per-asset vol targeting   1. Trend, no risk control    0.042        -0.135          0.223               0.670   0.062        0.015         0.076                  1.000
+Out-of-sample      B. SPY + volatility targeting     A. SPY, no risk control   -0.022        -0.237          0.177               0.376   0.169        0.040         0.228                  1.000
+Out-of-sample         C. SPY + half-Kelly sizing     A. SPY, no risk control   -0.194        -0.473          0.064               0.066   0.110       -0.070         0.134                  0.767
+Out-of-sample       D. SPY + drawdown de-risking     A. SPY, no risk control    0.006        -0.173          0.165               0.470   0.099       -0.022         0.126                  0.902
+Out-of-sample          1. Trend, no risk control Benchmark: SPY buy-and-hold   -0.111        -0.737          0.475               0.342   0.213        0.057         0.374                  0.998
+Out-of-sample 5. Trend + per-asset vol targeting Benchmark: SPY buy-and-hold   -0.068        -0.728          0.544               0.394   0.275        0.101         0.422                  1.000
+  Full period    2. Trend + volatility targeting   1. Trend, no risk control    0.016        -0.021          0.056               0.771   0.000       -0.006         0.028                  0.767
+  Full period       3. Trend + half-Kelly sizing   1. Trend, no risk control   -0.025        -0.203          0.143               0.384   0.012       -0.026         0.065                  0.728
+  Full period     4. Trend + drawdown de-risking   1. Trend, no risk control   -0.005        -0.019          0.006               0.170   0.005       -0.004         0.009                  0.476
+  Full period 5. Trend + per-asset vol targeting   1. Trend, no risk control    0.092        -0.027          0.218               0.934   0.038        0.021         0.107                  1.000
+  Full period      B. SPY + volatility targeting     A. SPY, no risk control    0.051        -0.143          0.241               0.644   0.324        0.071         0.361                  1.000
+  Full period         C. SPY + half-Kelly sizing     A. SPY, no risk control   -0.086        -0.401          0.250               0.277   0.325       -0.074         0.322                  0.857
+  Full period       D. SPY + drawdown de-risking     A. SPY, no risk control    0.036        -0.182          0.244               0.580   0.252       -0.015         0.292                  0.954
+  Full period          1. Trend, no risk control Benchmark: SPY buy-and-hold    0.068        -0.409          0.513               0.576   0.425        0.108         0.506                  1.000
+  Full period 5. Trend + per-asset vol targeting Benchmark: SPY buy-and-hold    0.160        -0.357          0.653               0.714   0.463        0.169         0.566                  1.000
+
+WALK-FORWARD (SMA chosen each year from the previous 5 years)
+Strategy  1. Trend, no risk control  5. Trend + per-asset vol targeting
+Year                                                                   
+2012                            250                                 250
+2013                            250                                 250
+2014                            150                                 150
+2015                            150                                 150
+2016                            150                                 150
+2017                            150                                 150
+2018                            150                                 150
+2019                            100                                 100
+2020                            150                                 150
+2021                            200                                 200
+2022                            250                                 250
+2023                            250                                 250
+2024                            250                                 250
+2025                            100                                 100
+2026                            100                                 100
+                                                      CAGR  Volatility  Sharpe  Max Drawdown  Calmar
+1. Trend, no risk control (walk-forward)             0.053       0.065   0.561        -0.105   0.500
+5. Trend + per-asset vol targeting (walk-forward)    0.045       0.046   0.608        -0.080   0.557
+1. Trend, no risk control (fixed 200 days)           0.053       0.067   0.553        -0.126   0.421
+5. Trend + per-asset vol targeting (fixed 200 days)  0.044       0.047   0.577        -0.089   0.493
+
+ROLLING 3-YEAR WINDOWS: how often the layer beats its base
+                             Layer                      Base  Windows  Higher Sharpe  Smaller max drawdown
+   2. Trend + volatility targeting 1. Trend, no risk control       18              5                     6
+      3. Trend + half-Kelly sizing 1. Trend, no risk control       18              6                    10
+    4. Trend + drawdown de-risking 1. Trend, no risk control       18              1                     8
+5. Trend + per-asset vol targeting 1. Trend, no risk control       18             12                    18
+     B. SPY + volatility targeting   A. SPY, no risk control       18              5                    18
+        C. SPY + half-Kelly sizing   A. SPY, no risk control       18              2                    13
+      D. SPY + drawdown de-risking   A. SPY, no risk control       18              4                    14

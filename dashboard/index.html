@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk layer lab</title>
+<meta name="claude:search" content="An interactive backtest lab for a student investing project. Pick a base portfolio (a trend-following mix of SPY, TLT and GLD, or SPY alone), add a risk layer such as volatility targeting, half-Kelly sizing or drawdown rules, move the sliders and see growth, drawdown, exposure and risk metrics update against buy-and-hold benchmarks. A ruled, newspaper-style dashboard on stone grey with brick-red accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141210,#eeeae4);--soft:light-dark(#5b5650,#b3ada5);--rule:light-dark(#cfcac2,#3a3531);--accent:light-dark(#c8371e,#ff6a4d);--grey:light-dark(#8d877f,#8a847c);--blue:light-dark(#2d5fb8,#7fa6ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',Arial,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.05;margin:0}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 48px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:grid;gap:10px;margin-bottom:22px}
+header h1{font-size:clamp(30px,4.4vw,48px);max-width:22ch}
+header p{margin:0;color:var(--soft);max-width:70ch}
+.tag{font-size:14px;color:var(--soft)}
+</style>
+<header>
+<span class="tag">AD 49F Data and Decisions · Group 10 term project · interactive companion</span>
+<h1 id="headline">Risk layer lab</h1>
+<p id="sub">Choose a base portfolio and a risk layer. Every number is recomputed in your browser from daily prices, net of trading costs.</p>
+</header>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.controls{background:var(--panel);border:1px solid var(--rule);padding:18px;display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend,label{font-size:14px;font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;padding:8px 10px;font:inherit;font-size:14px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rng{display:grid;gap:4px}
+.rng div{display:flex;justify-content:space-between;font-size:14px}
+.rng output{font-weight:700}
+input[type=range]{width:100%;accent-color:var(--accent);height:32px}
+.hint{font-size:13px;color:var(--soft);margin:0}
+.reset{min-height:44px;font:inherit;font-size:14px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+</style>
+<div class="lab">
+<aside class="controls" aria-label="Settings">
+<fieldset><legend>Base portfolio</legend>
+<div class="seg" data-key="base"><button data-v="trend">Trend · SPY TLT GLD</button><button data-v="spy">SPY only</button></div></fieldset>
+<fieldset><legend>Risk layer</legend>
+<div class="seg" data-key="layer"><button data-v="none">None</button><button data-v="vol">Vol target</button><button data-v="kelly">Half-Kelly</button><button data-v="dd">Drawdown rule</button><button data-v="assetvol">Per-asset vol</button></div>
+<p class="hint" id="layerhint"></p></fieldset>
+<fieldset><legend>Period</legend>
+<div class="seg" data-key="period"><button data-v="full">2006–2026</button><button data-v="is">In-sample</button><button data-v="oos">Out-of-sample</button></div></fieldset>
+<div class="rng"><div><label for="sma">Moving average</label><output id="o-sma"></output></div><input id="sma" type="range" min="50" max="300" step="10"></div>
+<div class="rng"><div><label for="volTarget">Volatility target</label><output id="o-volTarget"></output></div><input id="volTarget" type="range" min="0.04" max="0.2" step="0.01"></div>
+<div class="rng"><div><label for="kelly">Kelly fraction</label><output id="o-kelly"></output></div><input id="kelly" type="range" min="0.1" max="1" step="0.05"></div>
+<div class="rng"><div><label for="ddCut">Drawdown first cut</label><output id="o-ddCut"></output></div><input id="ddCut" type="range" min="-0.25" max="-0.03" step="0.01"></div>
+<div class="rng"><div><label for="cost">Trading cost per unit traded</label><output id="o-cost"></output></div><input id="cost" type="range" min="0" max="30" step="1"></div>
+<button class="reset" id="reset">Back to the report’s settings</button>
+</aside>
+
+<style>
+.out{display:grid;gap:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:3px solid var(--ink);background:var(--panel)}
+.kpi{padding:14px 16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kpi span{display:block;font-size:13px;color:var(--soft)}
+.kpi b{display:block;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.kpi small.good{color:var(--blue)}.kpi small.bad{color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.panel h2{font-size:20px;margin-bottom:4px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);margin:4px 0 8px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+svg{display:block;width:100%}
+svg text{font:12px 'Schibsted Grotesk',Arial,sans-serif;fill:var(--soft)}
+</style>
+<section class="out" aria-live="polite">
+<div class="kpis" id="kpis"></div>
+<div class="panel">
+<h2>Growth of $1, net of costs</h2>
+<div class="legend" id="legend"></div>
+<svg id="eq" height="300" role="img" aria-label="Growth of one dollar for the chosen strategy, its base and two benchmarks"></svg>
+</div>
+<div class="panel">
+<h2>Drawdown and invested exposure</h2>
+<svg id="dd" height="170" role="img" aria-label="Drawdown from the previous peak"></svg>
+<svg id="ex" height="90" role="img" aria-label="Share of the portfolio invested, the rest in T-bills"></svg>
+</div>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th{text-align:right;font-weight:500;font-size:13px;color:var(--soft);border-bottom:2px solid var(--ink);padding:8px 10px}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--rule)}
+tr.me td{font-weight:700}
+tr.me td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+.foot{font-size:13px;color:var(--soft);margin:0}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<div class="panel">
+<h2>Side by side</h2>
+<div class="scroll"><table id="tbl"></table></div>
+</div>
+<p class="foot">Daily adjusted prices for SPY, TLT and GLD and the 13-week T-bill rate, January 2005 to 11 December 2026, from Yahoo Finance. Positions are decided at the close and held the next day; uninvested cash earns T-bills. In-sample is October 2006 to December 2016, out-of-sample January 2017 onward. Academic exercise: simulated results only, not investment advice.</p>
+</section>
+</div>
+</main>
+
+<script src="engine.js"></script>
+<script>
+{
+const DEF = {base:"trend", layer:"none", period:"full", sma:200, volTarget:0.10, kelly:0.5, ddCut:-0.10, cost:5};
+let p = {...DEF}, data = null, view = null;
+try { const s = JSON.parse(localStorage.getItem("rlab") || "null"); if (s) p = {...DEF, ...s}; } catch (e) {}
+const $ = id => document.getElementById(id);
+const pct = (x, d = 1) => Number.isFinite(x) ? (x * 100).toFixed(d) + "%" : "–";
+const num = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d) : "–";
+const NAMES = {none:"no risk layer", vol:"volatility targeting", kelly:"half-Kelly sizing", dd:"drawdown de-risking", assetvol:"per-asset volatility targeting"};
+const HINTS = {
+  none:"The base portfolio as it is.",
+  vol:"Scales the whole portfolio so its recent 60-day volatility matches the target. Capped at 100%.",
+  kelly:"Exposure = fraction × mean ÷ variance of the last 252 days’ excess returns, clipped to 0–100%.",
+  dd:"Half exposure once the base is below its peak by the first cut, a quarter at twice that.",
+  assetvol:"Scales each ETF’s sleeve by the target ÷ its own volatility before combining. On SPY alone it equals the vol target."};
+const fmt = {sma:v => v + " days", volTarget:v => pct(+v, 0), kelly:v => (+v).toFixed(2), ddCut:v => pct(+v, 0), cost:v => v + " bps"};
+
+function syncControls() {
+  document.querySelectorAll(".seg").forEach(g => g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === p[g.dataset.key])));
+  for (const k of ["sma", "volTarget", "kelly", "ddCut", "cost"]) { $(k).value = p[k]; $("o-" + k).textContent = fmt[k](p[k]); }
+  $("sma").disabled = p.base === "spy";
+  $("volTarget").disabled = !["vol", "assetvol"].includes(p.layer);
+  $("kelly").disabled = p.layer !== "kelly";
+  $("ddCut").disabled = p.layer !== "dd";
+  $("layerhint").textContent = HINTS[p.layer];
+}
+
+function range() {
+  const n = data.dates.length, start = 453, split = data.dates.findIndex(d => d >= "2017-01-01");
+  return p.period === "is" ? [start, split] : p.period === "oos" ? [split, n] : [start, n];
+}
+
+function recompute() {
+  syncControls();
+  try { localStorage.setItem("rlab", JSON.stringify(p)); } catch (e) {}
+  if (!data) return;
+  const r = runAll(data, {...p, sma:+p.sma, volTarget:+p.volTarget, kelly:+p.kelly, ddCut:+p.ddCut, cost:+p.cost});
+  const [a, b] = range();
+  const label = (p.base === "spy" ? "SPY" : "Trend") + (p.layer === "none" ? "" : " + " + NAMES[p.layer]);
+  const rows = [
+    {name: label, bt: r.strategy, color: "var(--accent)", me: true},
+    {name: (p.base === "spy" ? "SPY" : "Trend") + ", no risk layer", bt: r.base, color: "var(--ink)", skip: p.layer === "none"},
+    {name: "SPY buy-and-hold", bt: r.spy, color: "var(--blue)", skip: p.base === "spy"},
+    {name: "Equal-weight 3 ETF", bt: r.ew, color: "var(--grey)"}].filter(x => !x.skip);
+  rows.forEach(x => x.m = metrics(x.bt, a, b));
+  view = {rows, a, b};
+  const me = rows[0].m, ref = rows[1].m;
+  const better = (x, y, hi = true) => (hi ? x > y : x < y) ? "good" : "bad";
+  $("headline").textContent = `${label}: worst loss ${pct(me.mdd, 0)}, Sharpe ${num(me.sharpe)}`;
+  $("sub").textContent = `${data.dates[a]} to ${data.dates[b - 1]}. Compared with ${rows[1].name}: worst loss ${pct(ref.mdd, 0)}, Sharpe ${num(ref.sharpe)}. Every number is recomputed in your browser from daily prices, net of trading costs.`;
+  const k = [
+    ["Return per year", pct(me.cagr), me.cagr - ref.cagr, true, x => (x >= 0 ? "+" : "") + pct(x)],
+    ["Volatility", pct(me.vol), me.vol - ref.vol, false, x => (x >= 0 ? "+" : "") + pct(x)],
+    ["Sharpe", num(me.sharpe), me.sharpe - ref.sharpe, true, x => (x >= 0 ? "+" : "") + num(x)],
+    ["Max drawdown", pct(me.mdd), me.mdd - ref.mdd, true, x => (x >= 0 ? "+" : "") + pct(x)],
+    ["Calmar", num(me.calmar), me.calmar - ref.calmar, true, x => (x >= 0 ? "+" : "") + num(x)],
+    ["Avg invested", pct(me.exposure, 0), null],
+    ["Turnover / year", num(me.turnover, 1) + "×", null]];
+  $("kpis").innerHTML = k.map(([t, v, d, hi, f]) => `<div class="kpi"><span>${t}</span><b>${v}</b>${d == null ? "<small>&nbsp;</small>" : `<small class="${Math.abs(d) < 1e-9 ? "" : better(d, 0, hi)}">${f(d)} vs ${rows[1].name.replace(" buy-and-hold", "").split(",")[0]}</small>`}</div>`).join("");
+  $("legend").innerHTML = rows.map(x => `<span><i style="background:${x.color}"></i>${x.name}</span>`).join("");
+  $("tbl").innerHTML = `<tr><th>Strategy</th><th>Return / yr</th><th>Volatility</th><th>Sharpe</th><th>Sortino</th><th>Max drawdown</th><th>Calmar</th><th>CVaR 95% (1 day)</th><th>Avg invested</th></tr>` +
+    rows.map(x => `<tr class="${x.me ? "me" : ""}"><td>${x.name}</td><td>${pct(x.m.cagr)}</td><td>${pct(x.m.vol)}</td><td>${num(x.m.sharpe)}</td><td>${num(x.m.sortino)}</td><td>${pct(x.m.mdd)}</td><td>${num(x.m.calmar)}</td><td>${pct(x.m.cvar95, 2)}</td><td>${pct(x.m.exposure, 0)}</td></tr>`).join("");
+  draw();
+}
+
+function series(bt, a, b, kind) {
+  let eq = 1, peak = 1; const out = [];
+  for (let i = a; i < b; i++) {
+    eq *= 1 + bt.net[i]; peak = Math.max(peak, eq);
+    out.push(kind === "eq" ? eq : kind === "dd" ? eq / peak - 1 : bt.exposure[i]);
+  }
+  return out;
+}
+
+function chart(svg, kind) {
+  if (!view) return;
+  const W = svg.clientWidth || 600, H = +svg.getAttribute("height"), L = 52, R = 10, T = 10, B = 22;
+  const {rows, a, b} = view, n = b - a, step = Math.max(1, Math.floor(n / W));
+  const lines = (kind === "ex" ? rows.filter(x => !x.name.startsWith("SPY buy") && !x.name.startsWith("Equal")) : rows)
+    .map(x => ({...x, v: series(x.bt, a, b, kind)}));
+  const all = lines.flatMap(x => x.v);
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (kind === "ex") { lo = 0; hi = 1; } if (kind === "dd") hi = 0;
+  const log = kind === "eq", tf = v => log ? Math.log(v) : v;
+  const y = v => T + (H - T - B) * (1 - (tf(v) - tf(lo)) / ((tf(hi) - tf(lo)) || 1));
+  const x = i => L + (W - L - R) * i / (n - 1);
+  let ticks = kind === "eq" ? [0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8].filter(t => t >= lo * 0.98 && t <= hi * 1.02)
+    : kind === "dd" ? [0, -0.1, -0.2, -0.3, -0.4, -0.5].filter(t => t >= lo - 0.02) : [0, 0.5, 1];
+  const lab = t => kind === "eq" ? "$" + t : pct(t, 0);
+  let s = ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${lab(t)}</text>`).join("");
+  const years = []; for (let i = 0; i < n; i++) { const d = data.dates[a + i]; if (d.slice(5, 10) <= "01-07" && (!years.length || years.at(-1).d.slice(0, 4) !== d.slice(0, 4))) years.push({i, d}); }
+  const every = Math.ceil(years.length / Math.max(2, Math.floor((W - L) / 60)));
+  if (kind !== "ex") s += years.filter((_, j) => j % every === 0).map(t => `<text x="${x(t.i)}" y="${H - 6}" text-anchor="middle">${t.d.slice(0, 4)}</text>`).join("");
+  s += lines.slice().reverse().map(ln => {
+    let d = ""; for (let i = 0; i < n; i += step) d += (i ? "L" : "M") + x(i).toFixed(1) + " " + y(ln.v[i]).toFixed(1);
+    d += "L" + x(n - 1).toFixed(1) + " " + y(ln.v[n - 1]).toFixed(1);
+    return `<path d="${d}" fill="none" stroke="${ln.color}" stroke-width="${ln.me ? 2.2 : 1.3}"/>`;
+  }).join("");
+  if (kind === "ex") s += `<text x="${L - 6}" y="${H - 4}" text-anchor="end">invested</text>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+}
+function draw() { chart($("eq"), "eq"); chart($("dd"), "dd"); chart($("ex"), "ex"); }
+
+document.querySelectorAll(".seg").forEach(g => g.addEventListener("click", e => {
+  const btn = e.target.closest("button"); if (!btn || btn.disabled) return;
+  p[g.dataset.key] = btn.dataset.v; recompute();
+}));
+for (const k of ["sma", "volTarget", "kelly", "ddCut", "cost"]) {
+  $(k).addEventListener("input", () => { p[k] = $(k).value; $("o-" + k).textContent = fmt[k](p[k]); });
+  $(k).addEventListener("change", () => { p[k] = $(k).value; recompute(); });
+}
+$("reset").addEventListener("click", () => { p = {...DEF}; recompute(); });
+const ro = new ResizeObserver(draw); ro.observe($("eq"));
+syncControls();
+$("kpis").innerHTML = `<div class="kpi"><span>Loading daily prices…</span><b>&nbsp;</b><small>&nbsp;</small></div>`;
+fetch("data.json").then(r => r.json()).then(d => { data = d; recompute(); })
+  .catch(() => { $("kpis").innerHTML = `<div class="kpi"><span>Could not load data.json. Locally, serve this folder: python -m http.server</span></div>`; });
+}
+</script>
+</body>
+</html>

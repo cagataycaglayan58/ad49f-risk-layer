@@ -1,0 +1,163 @@
+Window,Strategy,Sharpe,Max Drawdown
+2007-2009,"1. Trend, no risk control",0.4857,-0.1176
+2007-2009,2. Trend + volatility targeting,0.4879,-0.1176
+2007-2009,3. Trend + half-Kelly sizing,0.1885,-0.1146
+2007-2009,4. Trend + drawdown de-risking,0.4723,-0.1145
+2007-2009,5. Trend + per-asset vol targeting,0.6349,-0.0444
+2007-2009,"A. SPY, no risk control",-0.1112,-0.5519
+2007-2009,B. SPY + volatility targeting,-0.1147,-0.2279
+2007-2009,C. SPY + half-Kelly sizing,-0.0791,-0.1428
+2007-2009,D. SPY + drawdown de-risking,-0.3722,-0.2994
+2008-2010,"1. Trend, no risk control",0.6093,-0.1176
+2008-2010,2. Trend + volatility targeting,0.6072,-0.1176
+2008-2010,3. Trend + half-Kelly sizing,0.4680,-0.1146
+2008-2010,4. Trend + drawdown de-risking,0.5967,-0.1145
+2008-2010,5. Trend + per-asset vol targeting,0.8814,-0.0444
+2008-2010,"A. SPY, no risk control",0.0395,-0.5187
+2008-2010,B. SPY + volatility targeting,0.1663,-0.1936
+2008-2010,C. SPY + half-Kelly sizing,0.5059,-0.1570
+2008-2010,D. SPY + drawdown de-risking,-0.3918,-0.2476
+2009-2011,"1. Trend, no risk control",0.8152,-0.0723
+2009-2011,2. Trend + volatility targeting,0.8798,-0.0602
+2009-2011,3. Trend + half-Kelly sizing,0.8528,-0.0723
+2009-2011,4. Trend + drawdown de-risking,0.8152,-0.0723
+2009-2011,5. Trend + per-asset vol targeting,1.1788,-0.0365
+2009-2011,"A. SPY, no risk control",0.6844,-0.2713
+2009-2011,B. SPY + volatility targeting,0.6834,-0.1146
+2009-2011,C. SPY + half-Kelly sizing,0.1142,-0.2191
+2009-2011,D. SPY + drawdown de-risking,0.2911,-0.1445
+2010-2012,"1. Trend, no risk control",0.8701,-0.0723
+2010-2012,2. Trend + volatility targeting,0.9312,-0.0602
+2010-2012,3. Trend + half-Kelly sizing,0.8439,-0.0723
+2010-2012,4. Trend + drawdown de-risking,0.8701,-0.0723
+2010-2012,5. Trend + per-asset vol targeting,1.0223,-0.0464
+2010-2012,"A. SPY, no risk control",0.6467,-0.1861
+2010-2012,B. SPY + volatility targeting,0.4717,-0.1146
+2010-2012,C. SPY + half-Kelly sizing,0.2512,-0.2191
+2010-2012,D. SPY + drawdown de-risking,0.4689,-0.1445
+2011-2013,"1. Trend, no risk control",0.9685,-0.0723
+2011-2013,2. Trend + volatility targeting,1.0760,-0.0602
+2011-2013,3. Trend + half-Kelly sizing,0.8338,-0.0723
+2011-2013,4. Trend + drawdown de-risking,0.9685,-0.0723
+2011-2013,5. Trend + per-asset vol targeting,1.0844,-0.0486
+2011-2013,"A. SPY, no risk control",0.9862,-0.1861
+2011-2013,B. SPY + volatility targeting,0.9451,-0.1146
+2011-2013,C. SPY + half-Kelly sizing,0.5991,-0.2191
+2011-2013,D. SPY + drawdown de-risking,1.0608,-0.1445
+2012-2014,"1. Trend, no risk control",1.1016,-0.0495
+2012-2014,2. Trend + volatility targeting,1.1016,-0.0495
+2012-2014,3. Trend + half-Kelly sizing,0.9082,-0.0495
+2012-2014,4. Trend + drawdown de-risking,1.1016,-0.0495
+2012-2014,5. Trend + per-asset vol targeting,0.9660,-0.0486
+2012-2014,"A. SPY, no risk control",1.6393,-0.0969
+2012-2014,B. SPY + volatility targeting,1.3583,-0.0848
+2012-2014,C. SPY + half-Kelly sizing,1.5853,-0.0735
+2012-2014,D. SPY + drawdown de-risking,1.6023,-0.0969
+2013-2015,"1. Trend, no risk control",0.1133,-0.1250
+2013-2015,2. Trend + volatility targeting,0.1133,-0.1250
+2013-2015,3. Trend + half-Kelly sizing,0.4047,-0.0720
+2013-2015,4. Trend + drawdown de-risking,0.1875,-0.1161
+2013-2015,5. Trend + per-asset vol targeting,0.3228,-0.0876
+2013-2015,"A. SPY, no risk control",1.1557,-0.1191
+2013-2015,B. SPY + volatility targeting,1.0392,-0.1006
+2013-2015,C. SPY + half-Kelly sizing,1.0004,-0.1245
+2013-2015,D. SPY + drawdown de-risking,1.1099,-0.1227
+2014-2016,"1. Trend, no risk control",0.2216,-0.1265
+2014-2016,2. Trend + volatility targeting,0.2216,-0.1265
+2014-2016,3. Trend + half-Kelly sizing,0.0963,-0.0800
+2014-2016,4. Trend + drawdown de-risking,0.2137,-0.1169
+2014-2016,5. Trend + per-asset vol targeting,0.3276,-0.0888
+2014-2016,"A. SPY, no risk control",0.6871,-0.1302
+2014-2016,B. SPY + volatility targeting,0.5065,-0.1165
+2014-2016,C. SPY + half-Kelly sizing,0.2650,-0.1657
+2014-2016,D. SPY + drawdown de-risking,0.5334,-0.1711
+2015-2017,"1. Trend, no risk control",0.3172,-0.1265
+2015-2017,2. Trend + volatility targeting,0.3172,-0.1265
+2015-2017,3. Trend + half-Kelly sizing,0.0668,-0.0800
+2015-2017,4. Trend + drawdown de-risking,0.3103,-0.1169
+2015-2017,5. Trend + per-asset vol targeting,0.4470,-0.0888
+2015-2017,"A. SPY, no risk control",0.9014,-0.1302
+2015-2017,B. SPY + volatility targeting,0.8773,-0.1165
+2015-2017,C. SPY + half-Kelly sizing,0.5160,-0.1657
+2015-2017,D. SPY + drawdown de-risking,0.7444,-0.1711
+2016-2018,"1. Trend, no risk control",0.7348,-0.0595
+2016-2018,2. Trend + volatility targeting,0.7348,-0.0595
+2016-2018,3. Trend + half-Kelly sizing,0.1534,-0.0595
+2016-2018,4. Trend + drawdown de-risking,0.6712,-0.0595
+2016-2018,5. Trend + per-asset vol targeting,0.7073,-0.0492
+2016-2018,"A. SPY, no risk control",0.6613,-0.1935
+2016-2018,B. SPY + volatility targeting,0.7781,-0.1312
+2016-2018,C. SPY + half-Kelly sizing,0.6397,-0.1027
+2016-2018,D. SPY + drawdown de-risking,0.6044,-0.1520
+2017-2019,"1. Trend, no risk control",1.0356,-0.0496
+2017-2019,2. Trend + volatility targeting,1.0356,-0.0496
+2017-2019,3. Trend + half-Kelly sizing,0.7481,-0.0448
+2017-2019,4. Trend + drawdown de-risking,1.0356,-0.0496
+2017-2019,5. Trend + per-asset vol targeting,1.0862,-0.0492
+2017-2019,"A. SPY, no risk control",1.0361,-0.1935
+2017-2019,B. SPY + volatility targeting,1.0712,-0.1312
+2017-2019,C. SPY + half-Kelly sizing,0.7378,-0.1181
+2017-2019,D. SPY + drawdown de-risking,1.0500,-0.1520
+2018-2020,"1. Trend, no risk control",1.0878,-0.0908
+2018-2020,2. Trend + volatility targeting,1.0606,-0.0867
+2018-2020,3. Trend + half-Kelly sizing,0.9581,-0.0908
+2018-2020,4. Trend + drawdown de-risking,1.0878,-0.0908
+2018-2020,5. Trend + per-asset vol targeting,1.0629,-0.0496
+2018-2020,"A. SPY, no risk control",0.6265,-0.3372
+2018-2020,B. SPY + volatility targeting,0.4118,-0.1679
+2018-2020,C. SPY + half-Kelly sizing,0.0718,-0.2273
+2018-2020,D. SPY + drawdown de-risking,0.6122,-0.2378
+2019-2021,"1. Trend, no risk control",1.3103,-0.0908
+2019-2021,2. Trend + volatility targeting,1.2959,-0.0867
+2019-2021,3. Trend + half-Kelly sizing,1.1648,-0.0908
+2019-2021,4. Trend + drawdown de-risking,1.3103,-0.0908
+2019-2021,5. Trend + per-asset vol targeting,1.3806,-0.0496
+2019-2021,"A. SPY, no risk control",1.1264,-0.3372
+2019-2021,B. SPY + volatility targeting,1.1158,-0.1679
+2019-2021,C. SPY + half-Kelly sizing,0.7078,-0.2273
+2019-2021,D. SPY + drawdown de-risking,1.3049,-0.2378
+2020-2022,"1. Trend, no risk control",0.3274,-0.0929
+2020-2022,2. Trend + volatility targeting,0.2524,-0.0929
+2020-2022,3. Trend + half-Kelly sizing,0.6544,-0.0908
+2020-2022,4. Trend + drawdown de-risking,0.3274,-0.0929
+2020-2022,5. Trend + per-asset vol targeting,0.3002,-0.0537
+2020-2022,"A. SPY, no risk control",0.3880,-0.3372
+2020-2022,B. SPY + volatility targeting,0.2966,-0.1679
+2020-2022,C. SPY + half-Kelly sizing,0.1067,-0.2273
+2020-2022,D. SPY + drawdown de-risking,0.2628,-0.2378
+2021-2023,"1. Trend, no risk control",-0.6119,-0.1243
+2021-2023,2. Trend + volatility targeting,-0.6119,-0.1243
+2021-2023,3. Trend + half-Kelly sizing,-0.1145,-0.0487
+2021-2023,4. Trend + drawdown de-risking,-0.6438,-0.1218
+2021-2023,5. Trend + per-asset vol targeting,-0.4400,-0.0590
+2021-2023,"A. SPY, no risk control",0.4957,-0.2450
+2021-2023,B. SPY + volatility targeting,0.6142,-0.1313
+2021-2023,C. SPY + half-Kelly sizing,0.4084,-0.1897
+2021-2023,D. SPY + drawdown de-risking,0.4257,-0.2202
+2022-2024,"1. Trend, no risk control",-0.3254,-0.1070
+2022-2024,2. Trend + volatility targeting,-0.3404,-0.1070
+2022-2024,3. Trend + half-Kelly sizing,-0.0173,-0.0377
+2022-2024,4. Trend + drawdown de-risking,-0.3492,-0.1045
+2022-2024,5. Trend + per-asset vol targeting,-0.1405,-0.0450
+2022-2024,"A. SPY, no risk control",0.3456,-0.2450
+2022-2024,B. SPY + volatility targeting,0.4265,-0.1313
+2022-2024,C. SPY + half-Kelly sizing,0.1983,-0.1897
+2022-2024,D. SPY + drawdown de-risking,0.2162,-0.2202
+2023-2025,"1. Trend, no risk control",0.8563,-0.0720
+2023-2025,2. Trend + volatility targeting,0.8468,-0.0720
+2023-2025,3. Trend + half-Kelly sizing,0.9931,-0.0392
+2023-2025,4. Trend + drawdown de-risking,0.8405,-0.0694
+2023-2025,5. Trend + per-asset vol targeting,0.8241,-0.0388
+2023-2025,"A. SPY, no risk control",1.1209,-0.1876
+2023-2025,B. SPY + volatility targeting,0.9298,-0.1198
+2023-2025,C. SPY + half-Kelly sizing,0.9399,-0.1691
+2023-2025,D. SPY + drawdown de-risking,1.1516,-0.1638
+2024-2026,"1. Trend, no risk control",0.7240,-0.0991
+2024-2026,2. Trend + volatility targeting,0.8125,-0.0736
+2024-2026,3. Trend + half-Kelly sizing,0.7159,-0.0991
+2024-2026,4. Trend + drawdown de-risking,0.7240,-0.0991
+2024-2026,5. Trend + per-asset vol targeting,0.7038,-0.0525
+2024-2026,"A. SPY, no risk control",0.7171,-0.1876
+2024-2026,B. SPY + volatility targeting,0.5119,-0.1198
+2024-2026,C. SPY + half-Kelly sizing,0.6260,-0.1691
+2024-2026,D. SPY + drawdown de-risking,0.6874,-0.1638
