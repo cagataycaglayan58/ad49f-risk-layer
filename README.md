@@ -143,8 +143,8 @@ data/             cached prices (committed, so results are reproducible)
 | Paper trading module | | |
 | Interactive dashboard | | |
 | Risk layers and backtest engine | | |
-| Hand-check of Sharpe and max drawdown in Excel vs. tests | | |
-| Run on real data, sanity-check results | | |
+| Hand-check of Sharpe and max drawdown in Excel vs. tests | İbrahim | Done: matches to 4 decimals (see `verification/`) |
+| Run on real data, sanity-check results | İbrahim | Done: 11/11 tests pass; `run.py` reproduces all result tables exactly |
 | Report: results and discussion | | |
 | Report: limitations | | |
 | Presentation slides | | |
