@@ -3,7 +3,7 @@
 AD 49F Data and Decisions (Fall 2026) · Term Project · Group 10 (Risk Management Basics)
 İbrahim Karot · Muhammed Emin Korkmaz · Çağatay Çağlayan
 
-Interactive dashboard: open `dashboard/` (see section 3) · Paper trading: `paper_trade.py`
+Report: [`report/AD49F_Group10_Report.pdf`](report/AD49F_Group10_Report.pdf) · Interactive dashboard: open `dashboard/` (see section 3) · Paper trading: `paper_trade.py`
 
 Does risk management actually improve an investing strategy, or does it just make it smaller? We take **one simple trend signal** and run it with **four different risk layers**. All of them are compared against buy-and-hold benchmarks, net of trading costs, on an out-of-sample period that the parameters never saw.
 
@@ -138,13 +138,13 @@ data/             cached prices (committed, so results are reproducible)
 ## 7. Work log / roles
 | Task | Who | Status |
 |---|---|---|
-| Strategy spec, repo structure, pipeline | | |
-| Robustness: bootstrap, walk-forward | | |
-| Paper trading module | | |
-| Interactive dashboard | | |
-| Risk layers and backtest engine | | |
+| Strategy spec, repo structure, pipeline | Çağatay (with Claude Code) | Done |
+| Robustness: bootstrap, walk-forward | Çağatay (with Claude Code) | Done |
+| Paper trading module | Çağatay (with Claude Code) | Done |
+| Interactive dashboard | Çağatay (with Claude Code) | Done |
+| Risk layers and backtest engine | Çağatay (with Claude Code) | Done |
 | Hand-check of Sharpe and max drawdown in Excel vs. tests | İbrahim | Done: matches to 4 decimals (see `verification/`) |
 | Run on real data, sanity-check results | İbrahim | Done: 11/11 tests pass; `run.py` reproduces all result tables exactly |
-| Report: results and discussion | | |
-| Report: limitations | | |
-| Presentation slides | | |
+| Report: results and discussion | Çağatay (with Claude Code) | Done (PDF in `report/`) |
+| Report: limitations | Çağatay (with Claude Code) | Done |
+| Presentation slides | Çağatay (with Claude Code) | Prepared; in-class presentation cancelled |
