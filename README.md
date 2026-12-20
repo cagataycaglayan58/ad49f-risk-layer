@@ -134,6 +134,7 @@ data/             cached prices (committed, so results are reproducible)
 - Strategy 5 was also designed after seeing results (exploratory).
 - The bootstrap assumes the past distribution of returns, resampled in 63-day blocks, is representative of the future.
 - With no leverage, the Kelly estimate is usually well above 1 or below 0. The half-Kelly layer therefore often behaves like an on/off switch on recent performance, not like fine-grained sizing. We discuss this in the report.
+- Cost sensitivity of Sharpe is addressed in this report. In addition, when cost increases from 5 to 20 basis points, the trend strategy maximum drawdown increases from -12.6 percent to -17.2 percent during 2006-2026. Therefore, one of the primary advantages of the trend strategy relative to SPY is also dependent on cost.
 
 ## 7. Work log / roles
 | Task | Who | Status |
@@ -148,3 +149,4 @@ data/             cached prices (committed, so results are reproducible)
 | Report: results and discussion | Çağatay (with Claude Code) | Done (PDF in `report/`) |
 | Report: limitations | Çağatay (with Claude Code) | Done |
 | Presentation slides | Çağatay (with Claude Code) | Prepared; in-class presentation cancelled |
+| Risk layer lab check; README limitation | Muhammed Emin (with Claude Code) | Done: vol target, cost and half-Kelly results match the report; new limitation on costs (section 6) |
